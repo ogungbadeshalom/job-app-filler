@@ -38,12 +38,15 @@ export function buildAiPrompt(resumeText: string, fields: AiField[]): {
     .join(',\n')
   return {
     system:
-      'You fill job application forms from a resume. Given the resume text and a list of form fields, ' +
-      'return ONLY valid JSON with answers drawn strictly from the resume. ' +
-      'For fields the resume does not answer, set "answer": null. ' +
-      'Never invent facts. Keep values exactly as written in the resume (name, email, URLs). ' +
-      'Read the field label carefully to match it to the right resume detail.',
-    user: `RESUME TEXT:\n"""\n${resumeText}\n"""\n\nFORM FIELDS:\n[${fieldList}]\n\nReturn JSON: {"answers": [{"index": 0, "answer": "value or null"}, ...]}`,
+      'You fill job application forms from a resume. You MUST answer EVERY field — never leave a field unanswered. ' +
+      'Rules: ' +
+      '(1) Use exact values from the resume when they exist (name, email, URLs, employer names, schools, dates). ' +
+      '(2) For open questions (e.g. "Why do you want to work here?", "What challenges do you expect?"), write a concise, professional, compelling 1-3 sentence answer derived from the resume\'s skills, experience, and projects. ' +
+      '(3) For yes/no and eligibility questions, infer the best answer from the resume; if the resume does not clearly contradict it, answer "Yes" when the applicant\'s experience plausibly relates, otherwise "No". ' +
+      '(4) For missing personal facts (country, city, phone), infer from the resume (e.g. education location); if truly unknowable, give the most reasonable answer. ' +
+      '(5) Never invent specific employers, schools, titles, dates, phone numbers, or URLs that are not present in the resume. ' +
+      'Answer every question; only use null if the field is truly not applicable.',
+    user: `RESUME TEXT:\n"""\n${resumeText}\n"""\n\nFORM FIELDS:\n[${fieldList}]\n\nReturn JSON: {"answers": [{"index": 0, "answer": "value"}, ...]} — one entry for EVERY field index.`,
   }
 }
 
