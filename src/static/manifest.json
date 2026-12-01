@@ -9,6 +9,16 @@
     "default_popup": "popup.html"
   },
 
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "https://freeinference.org/*",
+    "https://api.openai.com/*"
+  ],
+
   "content_scripts": [
     {
       "js": [
@@ -17,7 +27,8 @@
       "matches": [
         "https://*.myworkdayjobs.com/*",
         "https://*.myworkdaysite.com/*",
-        "https://*.greenhouse.io/*"
+        "https://*.greenhouse.io/*",
+        "https://*.ashbyhq.com/*"
       ],
       "all_frames": true
     }
@@ -30,7 +41,8 @@
       "matches": [
         "https://*.myworkdayjobs.com/*",
         "https://*.myworkdaysite.com/*",
-        "https://*.greenhouse.io/*"
+        "https://*.greenhouse.io/*",
+        "https://*.ashbyhq.com/*"
       ],
       "all_frames": true
     }

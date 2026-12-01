@@ -12,7 +12,7 @@ const envKeys = {
 module.exports = {
   entry: {
     popup: path.resolve("src/popup/popup.tsx"),
-    inject: path.resolve('src/inject/inject.ts'),
+    inject: path.resolve('src/inject/inject.tsx'),
     background: path.resolve('src/background/background.ts'),
     contentScript: path.resolve('src/contentScript/contentScript.ts'),
   },

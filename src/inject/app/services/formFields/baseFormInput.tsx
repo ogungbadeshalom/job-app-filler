@@ -21,6 +21,9 @@ export function isRegistered(el: HTMLElement): boolean {
   return el.hasAttribute('job-app-filler')
 }
 
+/** Every discovered field instance, for the AI autofill collector. */
+export const FIELD_REGISTRY: BaseFormInput<any>[] = []
+
 export function isVisible(el: HTMLElement): boolean {
   return el.getBoundingClientRect().height > 0
 }
@@ -84,6 +87,7 @@ export abstract class BaseFormInput<AnswerType> {
     this.reactMessageEventId = `reactMessage-${this.uuid}`
     /** prevents the element from being registered twice */
     this.element.setAttribute('job-app-filler', this.uuid)
+    FIELD_REGISTRY.push(this)
     this.listenForChanges()
     this.attachReactApp(<App backend={this} />, element)
   }
